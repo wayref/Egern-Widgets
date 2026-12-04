@@ -1,0 +1,25 @@
+name: "今日油价"
+description: "今日油价：92#/95#/98#汽油与柴油价格，小号四行，中大号横排卡片加调价倒计时"
+icon: "fuelpump.fill"
+
+env_schema:
+  CITY:
+    name: 城市
+    description: 城市名称，如北京市
+  WIDGET_STYLE:
+    name: 样式
+    description: 纯黑背景：不透明黑底；毛玻璃纯黑：半透明黑底；毛玻璃透明：无背景，壁纸直接透出
+    options:
+      - 纯黑背景
+      - 毛玻璃纯黑
+      - 毛玻璃透明
+    default_value: "纯黑背景"
+
+scriptings:
+  - generic:
+      name: "今日油价"
+      script_url: "https://raw.githubusercontent.com/wayref/Egern-Widgets/main/今日油价-模块版.js"
+      timeout: 20
+
+widgets:
+  - name: "今日油价"

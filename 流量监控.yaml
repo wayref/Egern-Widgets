@@ -1,0 +1,69 @@
+name: 流量监控
+description: 流量监控：最多 4 个订阅同屏，v1 / v2 两种版式切换（LAYOUT），大号含近 7 天用量图；纯黑底色。
+icon: "chart.pie.fill"
+env_schema:
+  SUB1_NAME:
+    name: 订阅1 名称
+    description: 显示在组件上的名称
+    default_value: ''
+  SUB1_URL:
+    name: 订阅1 链接
+    description: 第 1 个订阅地址（必填）
+    default_value: ''
+  SUB2_NAME:
+    name: 订阅2 名称
+    description: 显示在组件上的名称
+    default_value: ''
+  SUB2_URL:
+    name: 订阅2 链接
+    description: 第 2 个订阅地址（可选）
+    default_value: ''
+  SUB3_NAME:
+    name: 订阅3 名称
+    description: 显示在组件上的名称
+    default_value: ''
+  SUB3_URL:
+    name: 订阅3 链接
+    description: 第 3 个订阅地址（可选）
+    default_value: ''
+  SUB4_NAME:
+    name: 订阅4 名称
+    description: 显示在组件上的名称
+    default_value: ''
+  SUB4_URL:
+    name: 订阅4 链接
+    description: 第 4 个订阅地址（可选）
+    default_value: ''
+  WIDGET_TITLE:
+    name: 组件标题
+    description: 多个订阅时显示的标题，默认「流量监控」
+    default_value: ''
+  REFRESH_HOURS:
+    name: 刷新间隔（小时）
+    description: 范围 0.5 ~ 24
+    default_value: '2'
+  SUBSCRIPTION_USER_AGENT:
+    name: 自定义 User-Agent
+    description: 可选，留空自动尝试 clash.meta / Surge 等常见标识
+    default_value: ''
+  WIDGET_STYLE:
+    name: 样式
+    description: 纯黑背景（默认，不透明黑底）；毛玻璃纯黑（半透明黑底）；毛玻璃透明（无背景，壁纸直接透出）
+    options:
+      - 纯黑背景
+      - 毛玻璃纯黑
+      - 毛玻璃透明
+    default_value: '纯黑背景'
+  LAYOUT:
+    name: 版式
+    description: v1（默认，小号为原版单订阅方块，中/大号环形版）；v2 仪表盘版（详情卡 / 紧凑卡网格）
+    options: ["v1", "v2"]
+    default_value: 'v1'
+scriptings:
+- generic:
+    name: 流量监控
+    script_url: https://raw.githubusercontent.com/wayref/Egern-Widgets/main/流量监控-模块版.js
+    timeout: 30
+widgets:
+- name: 流量监控
+  script_name: 流量监控

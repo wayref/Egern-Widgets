@@ -1,0 +1,36 @@
+name: "IP纯净度"
+description: "IP 纯净度：出口 IP 风险分、原生/广播、住宅/机房、地区与 ASN"
+icon: "shield.lefthalf.filled"
+
+env_schema:
+  WIDGET_STYLE:
+    name: 样式
+    description: 纯黑背景：不透明黑底；毛玻璃纯黑：半透明黑底；毛玻璃透明：无背景，壁纸直接透出
+    options:
+      - 纯黑背景
+      - 毛玻璃纯黑
+      - 毛玻璃透明
+    default_value: "纯黑背景"
+  POLICY:
+    name: 检测策略
+    description: 检测哪个策略组或节点的出口 IP（如 Proxy、香港）；留空按 Egern 分流规则
+  MARK_IP:
+    name: IP 打码
+    description: 隐藏 IP 中间段，默认开启
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  REFRESH_MINUTES:
+    name: 刷新间隔（分钟）
+    description: 整个小组件的刷新间隔，单位分钟；填 10 就是 10 分钟，填 60 就是 1 小时，越大越省电
+    default_value: "10"
+
+scriptings:
+  - generic:
+      name: "IP纯净度"
+      script_url: "https://raw.githubusercontent.com/wayref/Egern-Widgets/main/IP纯净度-模块版.js"
+      timeout: 20
+
+widgets:
+  - name: "IP纯净度"
